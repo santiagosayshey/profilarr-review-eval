@@ -76,15 +76,17 @@ export function calculateNextRunFromMinutes(
 	lastRunAt: string | null,
 	scheduleMinutes: number
 ): string {
-	if (!lastRunAt) {
+	if (!lastRunAt || !Number.isFinite(scheduleMinutes)) {
 		return new Date().toISOString();
 	}
 	const base = parseUTC(lastRunAt);
-	if (!base) {
+	if (!base || Number.isNaN(base.getTime())) {
 		return new Date().toISOString();
 	}
-	const next = new Date(base);
-	next.setMinutes(next.getMinutes() + scheduleMinutes);
+	const next = new Date(base.getTime() + scheduleMinutes * 60_000);
+	if (Number.isNaN(next.getTime())) {
+		return new Date().toISOString();
+	}
 	return next.toISOString();
 }
 
@@ -92,11 +94,11 @@ export function calculateCooldownUntil(
 	lastRunAt: string | null,
 	scheduleMinutes: number
 ): string | null {
-	if (!lastRunAt) return null;
+	if (!lastRunAt || !Number.isFinite(scheduleMinutes)) return null;
 	const base = parseUTC(lastRunAt);
-	if (!base) return null;
-	const next = new Date(base);
-	next.setMinutes(next.getMinutes() + scheduleMinutes);
+	if (!base || Number.isNaN(base.getTime())) return null;
+	const next = new Date(base.getTime() + scheduleMinutes * 60_000);
+	if (Number.isNaN(next.getTime())) return null;
 	return next.toISOString();
 }
 
