@@ -4,7 +4,7 @@
   "hideFooter": true,
   "shouldUpdateDescription": false,
   "confidenceScoreSection": {
-    "included": false
+    "included": true
   },
   "summarySection": {
     "included": false
