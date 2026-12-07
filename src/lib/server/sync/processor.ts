@@ -30,7 +30,7 @@ import './mediaManagement/handler.ts';
 import { getAllSections, getSection } from './registry.ts';
 
 // Concurrency limit for parallel instance processing
-const CONCURRENCY_LIMIT = 3;
+const CONCURRENCY_LIMIT = 5;
 
 export type { ProcessSyncsResult, InstanceSyncResult, SyncTriggerEvent, TriggerContext };
 

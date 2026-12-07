@@ -17,7 +17,7 @@ import { sortConditions } from '#shared/pcd/conditions.ts';
 
 const BYTES_PER_GB = 1024 * 1024 * 1024;
 const SIZE_GB_DECIMALS = 2;
-const UNBOUNDED_MAX_SIZE_GB = 100000;
+const UNBOUNDED_MAX_SIZE_GB = 200000;
 const UNBOUNDED_MIN_YEAR = 1900;
 const UNBOUNDED_MAX_YEAR = 2100;
 

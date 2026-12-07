@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { PageData } from './$types';
+	import { page } from '$app/state';
 	import Info from '@lucide/svelte/icons/info';
 	import FolderOpen from '@lucide/svelte/icons/folder-open';
 	import Database from '@lucide/svelte/icons/database';
@@ -39,7 +40,8 @@
 
 	const appRows: InfoRowData[] = [
 		{ key: 'version', label: 'Version', value: data.version, type: 'code' },
-		{ key: 'timezone', label: 'Timezone', value: data.timezone, type: 'code' }
+		{ key: 'timezone', label: 'Timezone', value: data.timezone, type: 'code' },
+		{ key: 'route', label: 'Route', value: page.url.pathname, type: 'code' }
 	];
 
 	const sections: Section[] = [
