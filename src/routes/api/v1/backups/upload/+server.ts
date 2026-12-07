@@ -8,7 +8,7 @@ import { validateArchiveEntries } from '#utils/backup/archive.ts';
 type BackupUploadResponse = components['schemas']['BackupUploadResponse'];
 type ErrorResponse = components['schemas']['ErrorResponse'];
 
-const MAX_SIZE = 1024 * 1024 * 1024; // 1GB
+const MAX_SIZE = 2 * 1024 * 1024 * 1024; // 2GB
 
 /**
  * POST /api/v1/backups/upload
@@ -31,7 +31,7 @@ export const POST: RequestHandler = async ({ request }) => {
 	}
 
 	if (file.size > MAX_SIZE) {
-		const error: ErrorResponse = { error: 'File too large. Maximum size is 1GB.' };
+		const error: ErrorResponse = { error: 'File too large. Maximum size is 2GB.' };
 		return Response.json(error, { status: 400 });
 	}
 
