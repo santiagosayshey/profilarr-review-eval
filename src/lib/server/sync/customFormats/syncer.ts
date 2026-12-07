@@ -64,6 +64,7 @@ export async function syncCustomFormats(
 			}
 		} catch (error) {
 			const errorDetails = extractErrorDetails(error);
+			formatIdMap.set(pcdName, 0);
 			await logger.error(`Failed to sync custom format "${pcdName}"`, {
 				source: 'Sync:CustomFormats',
 				meta: {
