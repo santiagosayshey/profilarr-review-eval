@@ -1,14 +1,16 @@
 {
   "strictness": 2,
   "commentTypes": ["logic", "syntax"],
+  "hideFooter": true,
   "shouldUpdateDescription": false,
-  "sequenceDiagramSection": {
+  "confidenceScoreSection": {
     "included": false
   },
   "summarySection": {
-    "included": true,
-    "collapsible": true,
-    "defaultOpen": false
+    "included": false
+  },
+  "sequenceDiagramSection": {
+    "included": false
   },
   "issuesTableSection": {
     "included": true,
