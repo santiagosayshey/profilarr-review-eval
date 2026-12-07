@@ -17,9 +17,11 @@ export const migration: Migration = {
 
 	up: `
 		ALTER TABLE arr_sync_quality_profiles ADD COLUMN quality_definitions_config_name TEXT;
+		ALTER TABLE arr_sync_quality_profiles ADD COLUMN sync_priority INTEGER NOT NULL;
 	`,
 
 	down: `
+		ALTER TABLE arr_sync_quality_profiles DROP COLUMN sync_priority;
 		ALTER TABLE arr_sync_quality_profiles DROP COLUMN quality_definitions_config_name;
 	`
 };

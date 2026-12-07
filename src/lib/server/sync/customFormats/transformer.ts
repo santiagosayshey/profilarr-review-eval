@@ -185,7 +185,7 @@ function transformCondition(
 			if (!size) return null;
 			const min = bytesToGb(size.minBytes);
 			const defaultMax = Math.max(UNBOUNDED_MAX_SIZE_GB, min + 1);
-			const max = size.maxBytes == null ? defaultMax : bytesToGb(size.maxBytes);
+			const max = size.maxBytes ? bytesToGb(size.maxBytes) : defaultMax;
 			spec.fields = [
 				{ name: 'min', value: min },
 				{ name: 'max', value: max }
